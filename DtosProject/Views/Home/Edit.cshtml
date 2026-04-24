@@ -1,0 +1,38 @@
+﻿@model DtosProject.Models.ClientFormModel
+
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="search-box" style="border-top: 4px solid var(--accent-pink);">
+                <h2 class="text-center mb-4">Редагування</h2>
+
+                <form asp-action="Edit" asp-route-id="@ViewBag.ClientId" method="post">
+                    <div asp-validation-summary="ModelOnly" class="text-danger small"></div>
+
+                    <div class="mb-3">
+                        <label asp-for="FullName" class="details-label">Повне ім'я</label>
+                        <input asp-for="FullName" class="form-control" placeholder="Введіть нове ім'я" />
+                        <span asp-validation-for="FullName" class="text-danger small"></span>
+                    </div>
+
+                    <div class="mb-4">
+                        <label asp-for="Email" class="details-label">Email адреса</label>
+                        <input asp-for="Email" class="form-control" type="email" placeholder="new-email@mail.com" />
+                        <span asp-validation-for="Email" class="text-danger small"></span>
+                    </div>
+
+                    <div class="d-grid gap-2">
+                        <button type="submit" class="btn btn-search py-2">ЗБЕРЕГТИ ЗМІНИ</button>
+                        <a asp-action="Index" class="btn btn-link text-muted text-decoration-none small">Скасувати</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

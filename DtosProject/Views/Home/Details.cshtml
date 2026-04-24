@@ -1,0 +1,43 @@
+﻿@model DtosProject.DTOs.ClientDetailsDto
+
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="table-custom p-5">
+                <div class="d-flex justify-content-between align-items-start mb-4">
+                    <div>
+                        <h2 class="m-0">Детальна інформація</h2>
+                        <p class="text-muted">ID Клієнта: <span class="fw-bold text-primary">#@Model.Id</span></p>
+                    </div>
+                    <span class="badge bg-light text-dark p-2 border">Активний</span>
+                </div>
+
+                <div class="row g-4">
+                    <div class="col-md-6">
+                        <label class="text-muted small text-uppercase fw-bold">Повне ім'я</label>
+                        <p class="fs-5 fw-semibold">@Model.FullName</p>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="text-muted small text-uppercase fw-bold">Електронна пошта</label>
+                        <p class="fs-5">@Model.Email</p>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="text-muted small text-uppercase fw-bold">Вік</label>
+                        <p class="fs-5">@Model.Age років</p>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="text-muted small text-uppercase fw-bold">Дата реєстрації</label>
+                        <p class="fs-5">@Model.CreatedAt.ToString("dd MMMM yyyy")</p>
+                    </div>
+                </div>
+
+                <hr class="my-4" style="opacity: 0.1;">
+
+                <div class="d-flex gap-2">
+                    <a asp-action="Edit" asp-route-id="@Model.Id" class="action-link link-edit">Редагувати</a>
+                    <a asp-action="Index" class="action-link link-details">Повернутися</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

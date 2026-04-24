@@ -1,0 +1,164 @@
+﻿@model IEnumerable<DtosProject.DTOs.ClientListDto>
+
+<style>
+    :root {
+    /* Світла палітра: ніжний рожевий, білий та небесно-блакитний */
+    --bg-gradient: linear-gradient(135deg, #fdfbfb 0%, #ebedee 100%);
+    --glass-white: rgba(255, 255, 255, 0.7);
+    --accent-soft-pink: #ff85a1;
+    --accent-soft-blue: #4facfe;
+    --text-main: #2d3436;
+    --text-muted: #636e72;
+}
+
+body {
+    background: var(--bg-gradient);
+    background-attachment: fixed;
+    color: var(--text-main);
+    font-family: 'Inter', sans-serif;
+    min-height: 100vh;
+}
+
+/* Заголовок: легкий та чистий */
+h2 {
+    font-weight: 800;
+    color: var(--text-main);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 30px;
+    background: linear-gradient(to right, var(--accent-soft-pink), var(--accent-soft-blue));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+/* Світлий контейнер пошуку (скляний ефект) */
+.search-box {
+    background: var(--glass-white);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    padding: 15px;
+    border-radius: 15px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.05);
+}
+
+.search-box .form-control {
+    background: rgba(255, 255, 255, 0.9) !important;
+    border: 1px solid #dfe6e9 !important;
+    border-radius: 10px;
+}
+
+.search-box .btn-search {
+    background: linear-gradient(to right, #4facfe 0%, #00f2fe 100%);
+    border: none;
+    color: white;
+    font-weight: 600;
+    border-radius: 10px;
+    padding: 8px 25px;
+}
+
+/* Таблиця: світла та прозора */
+.table-custom {
+    width: 100%;
+    background: var(--glass-white);
+    backdrop-filter: blur(10px);
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.03);
+    border-collapse: collapse;
+}
+
+.table-custom thead {
+    background: rgba(255, 255, 255, 0.5);
+}
+
+.table-custom th {
+    padding: 20px;
+    color: var(--text-muted);
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    border: none;
+}
+
+.table-custom tbody tr {
+    border-bottom: 1px solid rgba(0, 0, 0, 0.03);
+    transition: all 0.3s ease;
+}
+
+.table-custom tbody tr:hover {
+    background: rgba(255, 255, 255, 0.9);
+    transform: translateY(-2px);
+}
+
+.table-custom td {
+    padding: 20px;
+    vertical-align: middle;
+}
+
+/* Кнопки дій */
+.action-link {
+    padding: 6px 15px;
+    border-radius: 8px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-decoration: none;
+    transition: 0.3s;
+    display: inline-block;
+}
+
+.link-details { color: #0984e3; background: rgba(9, 132, 227, 0.1); }
+.link-edit { color: #e84393; background: rgba(232, 67, 147, 0.1); }
+.link-delete { color: #d63031; background: rgba(214, 48, 49, 0.05); border: none; }
+
+.action-link:hover {
+    transform: scale(1.05);
+    filter: brightness(0.9);
+}
+
+/* Пелюстки сакури (зробимо їх трохи яскравішими для світлого фону) */
+.petal {
+    background-color: #ffc2d4; /* Насиченіший рожевий */
+    box-shadow: 0 0 5px rgba(255, 194, 212, 0.5);
+}
+</style>
+<div class="container py-5">
+    <h2>Список клієнтів</h2>
+
+    <div class="search-box mb-5">
+        <form asp-action="Index" method="get" class="d-flex gap-2">
+            <input type="text" name="search" class="form-control" placeholder="Кого шукаємо?.." value="@ViewBag.Search" />
+            <button class="btn btn-search" type="submit">ШУКАТИ</button>
+        </form>
+    </div>
+
+    <div class="d-flex justify-content-between mb-3 align-items-center">
+        <a asp-action="Create" class="btn shadow-sm" style="background: white; border-radius: 12px; color: var(--accent-soft-pink); font-weight: bold; border: 1px solid var(--accent-soft-pink);">
+            + Додати клієнта
+        </a>
+    </div>
+
+    <table class="table-custom">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>ПІБ Клієнта</th>
+                <th class="text-end">Управління</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                    <tr>
+                        <td style="color: var(--accent-soft-blue); font-weight: bold;">#@item.Id</td>
+                        <td>@item.FullName</td>
+                        <td class="text-end">
+                            <a asp-action="Details" asp-route-id="@item.Id" class="action-link link-details">Деталі</a>
+                            <a asp-action="Edit" asp-route-id="@item.Id" class="action-link link-edit">Правити</a>
+                            <form asp-action="Delete" asp-route-id="@item.Id" method="post" class="d-inline">
+                                <button type="submit" class="action-link link-delete" onclick="return confirm('Видалити?')">Видалити</button>
+                            </form>
+                        </td>
+                    </tr>
+            }
+        </tbody>
+    </table>
+</div>
